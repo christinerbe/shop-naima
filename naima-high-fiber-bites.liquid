@@ -1,0 +1,456 @@
+{% comment %}
+  NAIMA — High-Fiber Bites landing section (v2, on-brand pass)
+  Paste as: Sections/naima-high-fiber-bites.liquid, then "Add section" on the page in the theme customizer.
+  Copy, images, highlights and ingredients are editable via block settings — no code editing needed after paste-in.
+  Brand reference pulled from resetwithnaima.com live copy + your own product/lifestyle photography (no brandbook file has come through yet — swap in exact hex/fonts the moment you send it).
+{% endcomment %}
+
+<div class="naima-hfb">
+<style>
+  .naima-hfb {
+    --nh-cream: #FAF3E6;
+    --nh-card: #FFFBF3;
+    --nh-ink: #241C16;
+    --nh-ink-soft: #6B5F52;
+    --nh-coral: #E8917A;
+    --nh-coral-deep: #B2543C;
+    --nh-gold: #E7B24A;
+    --nh-sage: #93AC80;
+    --nh-blue: #A7C3D4;
+    --nh-line: rgba(36,28,22,0.12);
+    font-family: 'Work Sans', -apple-system, sans-serif;
+    color: var(--nh-ink);
+    background: var(--nh-cream);
+    -webkit-font-smoothing: antialiased;
+  }
+  .naima-hfb * { box-sizing: border-box; }
+  .naima-hfb .nh-eyebrow {
+    font-family: 'Work Sans', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--nh-coral-deep);
+    font-weight: 600;
+  }
+  .naima-hfb h1, .naima-hfb h2, .naima-hfb h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.05;
+    margin: 0;
+  }
+  .naima-hfb em { font-style: italic; color: var(--nh-coral-deep); }
+  .nh-hand { font-family: 'Caveat', cursive; font-weight: 600; }
+
+  .nh-hero { position: relative; overflow: hidden; padding: 90px 24px 84px; text-align: center; isolation: isolate; }
+  .nh-hero-wave { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.9; }
+  .nh-hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+  .nh-hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .nh-hero h1 { font-size: clamp(38px, 6vw, 64px); margin: 14px 0 10px; color: var(--nh-ink); }
+  .nh-hero .nh-sub { font-family: 'Fraunces', serif; font-style: italic; font-size: clamp(18px, 2.4vw, 24px); color: var(--nh-coral-deep); margin-bottom: 16px; }
+  .nh-hero .nh-tagline { font-size: 15px; color: var(--nh-ink-soft); letter-spacing: 0.02em; }
+  .nh-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 30px; }
+  .nh-badge {
+    display: inline-flex; align-items: center; padding: 7px 15px; border: 1px solid var(--nh-line);
+    border-radius: 999px; font-size: 12.5px; font-weight: 500; background: var(--nh-card); color: var(--nh-ink);
+    text-transform: lowercase;
+  }
+
+  .nh-divider { display: flex; justify-content: center; padding: 6px 0 10px; }
+  .nh-divider svg { width: 72px; height: 20px; }
+
+  .nh-grid-section { padding: 24px 24px 88px; max-width: 1240px; margin: 0 auto; }
+  .nh-grid-head { text-align: center; margin-bottom: 40px; }
+  .nh-grid-head h2 { font-size: clamp(26px, 3.4vw, 36px); }
+  .nh-grid-head p { color: var(--nh-ink-soft); margin-top: 8px; font-size: 15px; }
+  .nh-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 980px) { .nh-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .nh-grid { grid-template-columns: 1fr; } }
+
+  .nh-card {
+    background: var(--nh-card); border: 1px solid var(--nh-line); border-radius: 20px 20px 8px 8px;
+    overflow: hidden; display: flex; flex-direction: column; text-align: left;
+    opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.25s ease;
+  }
+  .nh-card.nh-in { opacity: 1; transform: translateY(0); }
+  .nh-card:hover { box-shadow: 0 14px 30px rgba(178,84,60,0.16); }
+  .nh-card-media { position: relative; aspect-ratio: 4/5; background: linear-gradient(155deg, var(--nh-coral) 0%, var(--nh-gold) 55%, var(--nh-sage) 100%); display: flex; align-items: center; justify-content: center; }
+  .nh-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nh-card-media .nh-placeholder-letter { font-family: 'Fraunces', serif; font-style: italic; font-size: 50px; color: rgba(255,255,255,0.9); }
+  .nh-card-body { padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+  .nh-card-name { font-size: 18px; }
+  .nh-card-sub { font-size: 12.5px; color: var(--nh-ink-soft); }
+  .nh-card-foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nh-tap { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--nh-coral-deep); background: none; border: none; padding: 0; cursor: pointer; font-family: 'Work Sans', sans-serif; }
+  .nh-tap svg { width: 15px; height: 15px; }
+  .nh-price { font-size: 13.5px; font-weight: 600; color: var(--nh-ink); }
+  .nh-shop-link { font-size: 12.5px; font-weight: 600; color: var(--nh-coral-deep); text-decoration: none; border-bottom: 1px solid var(--nh-coral-deep); }
+  .nh-color-dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(0,0,0,0.15); }
+
+  .nh-modal-backdrop { position: fixed; inset: 0; background: rgba(36,28,22,0.55); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 9999; }
+  .nh-modal-backdrop.nh-open { display: flex; }
+  .nh-modal { background: var(--nh-card); border-radius: 20px; max-width: 460px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 30px 26px; position: relative; }
+  .nh-modal-close { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--nh-line); background: var(--nh-cream); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: var(--nh-ink); }
+  .nh-modal h3 { font-size: 23px; }
+  .nh-modal .nh-modal-sub { font-size: 12.5px; color: var(--nh-ink-soft); margin-bottom: 16px; }
+  .nh-modal-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: var(--nh-sage); margin: 18px 0 8px; }
+  .nh-modal-label:first-of-type { margin-top: 0; }
+  .nh-highlight { padding: 8px 0; border-bottom: 1px solid var(--nh-line); }
+  .nh-highlight:last-child { border-bottom: none; }
+  .nh-highlight-title { font-size: 13.5px; font-weight: 600; color: var(--nh-ink); }
+  .nh-highlight-desc { font-size: 12.5px; color: var(--nh-ink-soft); margin-top: 1px; }
+  .nh-ingredients { font-size: 14px; line-height: 1.7; color: var(--nh-ink-soft); }
+  .nh-ingredients strong { color: var(--nh-coral-deep); }
+  .nh-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nh-chip { font-size: 11.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--nh-line); color: var(--nh-ink-soft); text-transform: lowercase; }
+  .nh-modal-shop { margin-top: 22px; display: inline-block; text-decoration: none; background: var(--nh-coral-deep); color: #fff; padding: 12px 22px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+
+  .nh-gallery-section { padding: 8px 0 88px; }
+  .nh-gallery-head { text-align: center; margin-bottom: 30px; padding: 0 24px; }
+  .nh-gallery-head h2 { font-size: clamp(24px, 3vw, 32px); }
+  .nh-gallery-head p { color: var(--nh-ink-soft); margin-top: 8px; font-size: 14px; }
+  .nh-gallery-track { display: flex; gap: 16px; overflow-x: auto; padding: 4px 24px 20px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .nh-gallery-track::-webkit-scrollbar { height: 6px; }
+  .nh-gallery-track::-webkit-scrollbar-thumb { background: var(--nh-line); border-radius: 999px; }
+  .nh-gallery-item { flex: 0 0 auto; width: 210px; scroll-snap-align: start; }
+  .nh-gallery-photo { width: 210px; height: 270px; border-radius: 18px 18px 6px 6px; overflow: hidden; background: var(--nh-line); }
+  .nh-gallery-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .nh-gallery-caption { margin-top: 8px; font-size: 15px; color: var(--nh-coral-deep); padding-left: 4px; }
+
+  .nh-maker { padding: 8px 24px 100px; max-width: 1080px; margin: 0 auto; }
+  .nh-maker-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; background: var(--nh-card); border-radius: 22px 22px 8px 8px; overflow: hidden; border: 1px solid var(--nh-line); }
+  @media (max-width: 780px) { .nh-maker-inner { grid-template-columns: 1fr; } }
+  .nh-maker-media img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; }
+  .nh-maker-text { padding: 40px 44px 40px 4px; }
+  @media (max-width: 780px) { .nh-maker-text { padding: 8px 32px 40px; } }
+  .nh-maker-text h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 14px; }
+  .nh-maker-text p { font-size: 15px; line-height: 1.7; color: var(--nh-ink-soft); }
+
+  @media (prefers-reduced-motion: reduce) { .nh-card { transition: none; opacity: 1; transform: none; } }
+</style>
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap');
+
+  {%- comment -%} ---------- HERO ---------- {%- endcomment -%}
+  <section class="nh-hero">
+    {% if section.settings.hero_image %}
+      <img class="nh-hero-image" src="{{ section.settings.hero_image | image_url: width: 1800 }}" alt="">
+    {% else %}
+      <svg class="nh-hero-wave" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1200" height="520" fill="#FAF3E6"/>
+        <path d="M-50,90 C150,20 300,150 500,90 C700,30 850,140 1050,80 C1150,50 1200,70 1250,60 L1250,-50 L-50,-50 Z" fill="#E7B24A" opacity="0.55"/>
+        <path d="M-50,180 C180,110 320,230 560,170 C780,115 900,220 1100,160 C1180,135 1220,150 1250,145 L1250,-10 C1100,40 950,-30 750,20 C520,80 350,-20 150,40 C50,65 0,55 -50,60 Z" fill="#93AC80" opacity="0.45"/>
+        <path d="M-50,320 C200,240 350,380 600,310 C820,250 950,360 1150,300 C1200,285 1220,290 1250,285 L1250,150 C1080,210 920,110 700,175 C480,240 300,140 100,200 C30,220 -20,215 -50,220 Z" fill="#E8917A" opacity="0.5"/>
+        <path d="M-50,470 C220,390 380,510 640,440 C860,380 980,480 1180,420 C1220,410 1235,412 1250,410 L1250,300 C1080,355 900,270 680,330 C460,390 280,300 80,355 C20,372 -20,368 -50,372 Z" fill="#A7C3D4" opacity="0.4"/>
+      </svg>
+    {% endif %}
+    <div class="nh-hero-inner">
+      <span class="nh-eyebrow">{{ section.settings.eyebrow | default: "reset collection" }}</span>
+      <h1>{{ section.settings.heading | default: "Fika with" }} <em>{{ section.settings.heading_emphasis | default: "benefits" }}</em></h1>
+      <div class="nh-sub">{{ section.settings.subheading | default: "just hits different" }}</div>
+      <p class="nh-tagline">{{ section.settings.tagline | default: "healthier, prettier, tastier... just better" }}</p>
+      <div class="nh-badges">
+        {% assign badges = section.settings.badges | default: "Gluten-free, Lactose-free, Plant-based, Superfoods, No added sugars" | split: "," %}
+        {% for badge in badges %}
+          <span class="nh-badge">{{ badge | strip }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="nh-divider">
+    <svg viewBox="0 0 72 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 10 C 12 2, 18 18, 28 10 S 44 2, 54 10 S 64 18, 70 10" stroke="#B2543C" stroke-width="2.2" stroke-linecap="round"/></svg>
+  </div>
+
+  {%- comment -%} ---------- PRODUCT GRID ---------- {%- endcomment -%}
+  <section class="nh-grid-section">
+    <div class="nh-grid-head">
+      <h2>{{ section.settings.grid_heading | default: "Pick your bite" }}</h2>
+      <p>{{ section.settings.grid_subheading | default: "Tap any bite for the ingredient highlights and full breakdown." }}</p>
+    </div>
+    <div class="nh-grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'bite' %}
+          <div class="nh-card" {{ block.shopify_attributes }}>
+            <div class="nh-card-media">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.name }}" loading="lazy">
+              {% else %}
+                <span class="nh-placeholder-letter">{{ block.settings.name | slice: 0 }}</span>
+              {% endif %}
+            </div>
+            <div class="nh-card-body">
+              <div class="nh-card-name">{{ block.settings.name }}</div>
+              <div class="nh-card-sub">{{ block.settings.weight }}</div>
+              <div class="nh-card-foot">
+                <button type="button" class="nh-tap" data-nh-open="modal-{{ section.id }}-{{ forloop.index }}">
+                  <svg viewBox="0 0 24 24" fill="none"><path d="M4 12c2-6 6-6 8 0s6 6 8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  Ingredients
+                </button>
+                {% if block.settings.product %}<span class="nh-price">{{ block.settings.product.price | money }}</span>{% endif %}
+              </div>
+            </div>
+          </div>
+        {% elsif block.type == 'cap' %}
+          <div class="nh-card" {{ block.shopify_attributes }}>
+            <div class="nh-card-media">
+              {% if block.settings.image %}
+                <img src="{{ block.settings.image | image_url: width: 700 }}" alt="{{ block.settings.name }}" loading="lazy">
+              {% else %}
+                <span class="nh-placeholder-letter">{{ block.settings.name | slice: 0 }}</span>
+              {% endif %}
+            </div>
+            <div class="nh-card-body">
+              <div class="nh-card-name"><span class="nh-color-dot" style="background:{{ block.settings.color_hex | default: '#B2543C' }};"></span>{{ block.settings.name }}</div>
+              <div class="nh-card-sub">Cap</div>
+              <div class="nh-card-foot">
+                {% if block.settings.product %}
+                  <span class="nh-price">{{ block.settings.product.price | money }}</span>
+                  <a class="nh-shop-link" href="{{ block.settings.product.url }}">Shop</a>
+                {% else %}
+                  <span class="nh-card-sub">Link product in customizer</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  {%- comment -%} ---------- MODALS ---------- {%- endcomment -%}
+  {% for block in section.blocks %}
+    {% if block.type == 'bite' %}
+      <div class="nh-modal-backdrop" id="modal-{{ section.id }}-{{ forloop.index }}" data-nh-backdrop>
+        <div class="nh-modal">
+          <button type="button" class="nh-modal-close" data-nh-close aria-label="Close">×</button>
+          <h3>{{ block.settings.name }}</h3>
+          <div class="nh-modal-sub">{{ block.settings.weight }}</div>
+
+          {% if block.settings.highlights != blank %}
+            <div class="nh-modal-label">Ingredient highlights</div>
+            {% assign hlines = block.settings.highlights | newline_to_br | split: "<br />" %}
+            {% for line in hlines %}
+              {% assign parts = line | split: " — " %}
+              {% if parts.size == 2 %}
+                <div class="nh-highlight">
+                  <div class="nh-highlight-title">{{ parts[0] | strip }}</div>
+                  <div class="nh-highlight-desc">{{ parts[1] | strip }}</div>
+                </div>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          <div class="nh-modal-label">Full ingredient list</div>
+          <div class="nh-ingredients">{{ block.settings.ingredients }}</div>
+
+          {% if block.settings.diet_tags != blank %}
+            <div class="nh-modal-label">Good to know</div>
+            <div class="nh-chip-row">
+              {% assign tags = block.settings.diet_tags | split: "," %}
+              {% for tag in tags %}<span class="nh-chip">{{ tag | strip }}</span>{% endfor %}
+            </div>
+          {% endif %}
+
+          {% if block.settings.product %}
+            <a class="nh-modal-shop" href="{{ block.settings.product.url }}">Shop this bite — {{ block.settings.product.price | money }}</a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  {%- comment -%} ---------- FIKA MOMENTS GALLERY ---------- {%- endcomment -%}
+  {% assign has_gallery = false %}
+  {% for block in section.blocks %}{% if block.type == 'gallery_photo' %}{% assign has_gallery = true %}{% endif %}{% endfor %}
+  {% if has_gallery %}
+    <section class="nh-gallery-section">
+      <div class="nh-gallery-head">
+        <h2>{{ section.settings.gallery_heading | default: "Fika moments" }}</h2>
+        <p>{{ section.settings.gallery_subheading | default: "#thefutureoffika" }}</p>
+      </div>
+      <div class="nh-gallery-track">
+        {% for block in section.blocks %}
+          {% if block.type == 'gallery_photo' %}
+            <div class="nh-gallery-item" {{ block.shopify_attributes }}>
+              <div class="nh-gallery-photo">
+                {% if block.settings.image %}
+                  <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.caption | default: 'Naima moment' }}" loading="lazy">
+                {% endif %}
+              </div>
+              {% if block.settings.caption != blank %}<div class="nh-gallery-caption nh-hand">{{ block.settings.caption }}</div>{% endif %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {%- comment -%} ---------- MANUFACTURER ---------- {%- endcomment -%}
+  <section class="nh-maker">
+    <div class="nh-maker-inner">
+      <div class="nh-maker-media">
+        {% if section.settings.maker_image %}
+          <img src="{{ section.settings.maker_image | image_url: width: 900 }}" alt="{{ section.settings.maker_heading | default: 'Our manufacturing partner' }}">
+        {% endif %}
+      </div>
+      <div class="nh-maker-text">
+        <h2>{{ section.settings.maker_heading | default: "Made with Nick's" }}</h2>
+        <p>{{ section.settings.maker_body | default: "Every Naima bite is developed and produced in close partnership with Nick's. Their team tastes, tests and quality-checks every batch on-site before it ships out to you." }}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  var root = document.currentScript.closest('.naima-hfb');
+  if (!root) return;
+  var cards = root.querySelectorAll('.nh-card');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('nh-in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(function(c) { io.observe(c); });
+  } else {
+    cards.forEach(function(c) { c.classList.add('nh-in'); });
+  }
+  function closeAll() {
+    root.querySelectorAll('.nh-modal-backdrop.nh-open').forEach(function(m) { m.classList.remove('nh-open'); });
+  }
+  root.querySelectorAll('[data-nh-open]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var modal = root.querySelector('#' + btn.getAttribute('data-nh-open'));
+      if (modal) modal.classList.add('nh-open');
+    });
+  });
+  root.querySelectorAll('[data-nh-close]').forEach(function(btn) { btn.addEventListener('click', closeAll); });
+  root.querySelectorAll('[data-nh-backdrop]').forEach(function(bd) {
+    bd.addEventListener('click', function(e) { if (e.target === bd) closeAll(); });
+  });
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Naima High-Fiber Bites",
+  "settings": [
+    { "type": "image_picker", "id": "hero_image", "label": "Hero background image (leave blank to use the built-in wave motif)" },
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "reset collection" },
+    { "type": "text", "id": "heading", "label": "Hero heading (plain part)", "default": "Fika with" },
+    { "type": "text", "id": "heading_emphasis", "label": "Hero heading (italic part)", "default": "benefits" },
+    { "type": "text", "id": "subheading", "label": "Hero subheading", "default": "just hits different" },
+    { "type": "text", "id": "tagline", "label": "Hero tagline", "default": "healthier, prettier, tastier... just better" },
+    { "type": "text", "id": "badges", "label": "Badge row, comma-separated", "default": "Gluten-free, Lactose-free, Plant-based, Superfoods, No added sugars" },
+    { "type": "text", "id": "grid_heading", "label": "Grid heading", "default": "Pick your bite" },
+    { "type": "text", "id": "grid_subheading", "label": "Grid subheading", "default": "Tap any bite for the ingredient highlights and full breakdown." },
+    { "type": "header", "content": "Fika moments gallery" },
+    { "type": "text", "id": "gallery_heading", "label": "Gallery heading", "default": "Fika moments" },
+    { "type": "text", "id": "gallery_subheading", "label": "Gallery subheading", "default": "#thefutureoffika" },
+    { "type": "header", "content": "Manufacturer section" },
+    { "type": "image_picker", "id": "maker_image", "label": "Manufacturer photo" },
+    { "type": "text", "id": "maker_heading", "label": "Manufacturer heading", "default": "Made with Nick's" },
+    { "type": "textarea", "id": "maker_body", "label": "Manufacturer body copy", "default": "Every Naima bite is developed and produced in close partnership with Nick's. Their team tastes, tests and quality-checks every batch on-site before it ships out to you." }
+  ],
+  "blocks": [
+    {
+      "type": "bite",
+      "name": "Bite (with ingredients)",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Linked product (for price + buy link)" },
+        { "type": "image_picker", "id": "image", "label": "Card image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "weight", "label": "Weight / subtitle" },
+        { "type": "textarea", "id": "highlights", "label": "Ingredient highlights", "info": "One per line: Emoji Title — benefit. E.g. 🍄 Lion's mane — Cognitive wellness" },
+        { "type": "textarea", "id": "ingredients", "label": "Full ingredient list (allergens in CAPS)" },
+        { "type": "text", "id": "diet_tags", "label": "Tags, comma-separated" }
+      ]
+    },
+    {
+      "type": "cap",
+      "name": "Cap (no ingredients)",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Linked product (for price + buy link)" },
+        { "type": "image_picker", "id": "image", "label": "Card image" },
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "color_hex", "label": "Swatch color (hex)", "default": "#B2543C" }
+      ]
+    },
+    {
+      "type": "gallery_photo",
+      "name": "Gallery photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "caption", "label": "Handwritten-style caption (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Naima High-Fiber Bites",
+      "blocks": [
+        {
+          "type": "bite",
+          "settings": {
+            "name": "Cinnamon Bun Bite",
+            "weight": "34g",
+            "highlights": "🍂 Ceylon cinnamon & vanilla — Antioxidants & wellbeing\n🍄 Lion's mane — Cognitive wellness\n✨ Ceylon cinnamon & cardamom — Warm spice notes",
+            "ingredients": "Dates, GLUTEN-FREE OATS, coconut oil, water, rice syrup, coconut flakes, Ceylon cinnamon, ground cardamom, sea salt, vanilla extract, lion's mane mushroom.",
+            "diet_tags": "Vegan, Gluten-free oats, With lion's mane"
+          }
+        },
+        {
+          "type": "bite",
+          "settings": {
+            "name": "Peanut Bite",
+            "weight": "",
+            "highlights": "",
+            "ingredients": "Full ingredient list coming soon — this one wasn't in the VCD batch yet.",
+            "diet_tags": ""
+          }
+        },
+        {
+          "type": "bite",
+          "settings": {
+            "name": "Lemoncurd Cheezecake Bite",
+            "weight": "55g",
+            "highlights": "✨ Turmeric — Antioxidant-rich goodness\n🍋 Real lemon juice — Bright citrus flavour\n🍄 Lion's mane — Cognitive wellness",
+            "ingredients": "CASHEW NUTS, rice syrup, coconut oil, dates, GLUTEN-FREE OATS, coconut flakes, lemon juice, water, buckwheat, turmeric, lion's mane mushroom, lucuma.",
+            "diet_tags": "Vegan, Contains cashews, With lion's mane"
+          }
+        },
+        {
+          "type": "bite",
+          "settings": {
+            "name": "Raspberry Licorice Bite",
+            "weight": "55g",
+            "highlights": "🍓 Freeze-dried raspberries & cacao — Antioxidants & magnesium\n🌿 Maca root & baobab — Natural vitality\n🍋 Licorice powder & lemon juice — Bold flavour experience\n🍄 Lion's mane — Cognitive wellness",
+            "ingredients": "CASHEW NUTS, rice syrup, coconut oil, dates, GLUTEN-FREE OATS, coconut flakes, lemon juice, water, buckwheat, licorice, beetroot powder, salmiak (ammonium chloride), freeze-dried raspberries, baobab, maca.",
+            "diet_tags": "Vegan, Contains cashews, With licorice root"
+          }
+        },
+        {
+          "type": "bite",
+          "settings": {
+            "name": "Chocolate Ball Bite",
+            "weight": "34g",
+            "highlights": "🍫 Cacao — Antioxidants & magnesium\n🍄 Lion's mane — Cognitive wellness\n☕ Coffee — Natural energy boost",
+            "ingredients": "Dates, coconut oil, coconut flakes, rice syrup, water, GLUTEN-FREE OATS, cocoa, sea salt, coffee, lion's mane mushroom.",
+            "diet_tags": "Vegan, Gluten-free oats, With lion's mane"
+          }
+        },
+        { "type": "cap", "settings": { "name": "Naima Cap — Blue", "color_hex": "#A7C3D4" } },
+        { "type": "cap", "settings": { "name": "Naima Cap — Pink", "color_hex": "#E8C4C4" } },
+        { "type": "gallery_photo", "settings": { "caption": "duties call for energy" } },
+        { "type": "gallery_photo", "settings": {} },
+        { "type": "gallery_photo", "settings": {} },
+        { "type": "gallery_photo", "settings": {} },
+        { "type": "gallery_photo", "settings": {} },
+        { "type": "gallery_photo", "settings": {} }
+      ]
+    }
+  ]
+}
+{% endschema %}
